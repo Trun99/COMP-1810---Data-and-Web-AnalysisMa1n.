@@ -1,0 +1,512 @@
+col = "darkgreen")
+# Boxplot of all phone counts
+boxplot(wp,
+main = "Boxplot of World Phone Counts",
+ylab = "Phones (in thousands)",
+col = "lightblue")
+# Plot Europe vs North America
+plot(europe, north_am,
+main = "Europe vs North America Phone Counts",
+xlab = "Europe Phones (thousands)",
+ylab = "North America Phones (thousands)",
+pch = 19,
+col = "purple")
+# Plot Europe vs North America
+plot(europe, north_am,
+main = "Europe vs North America Phone Counts",
+xlab = "Europe Phones (thousands)",
+ylab = "North America Phones (thousands)",
+pch = 19,
+col = "purple")
+# Extract Europe and North America columns
+europe <- WorldPhones[, "Europe"]
+north_am <- WorldPhones[, "N.Amer"]
+# Plot Europe vs North America
+plot(europe, north_am,
+main = "Europe vs North America Phone Counts",
+xlab = "Europe Phones (thousands)",
+ylab = "North America Phones (thousands)",
+pch = 19,
+col = "purple")
+# Extract Asia and South America phone counts
+asia <- WorldPhones[, "Asia"]
+s_america <- WorldPhones[, "S.Amer"]
+# Scatter plot: Asia vs South America phone counts
+plot(asia, s_america,
+main = "Asia vs South America Phone Counts (Thousands)",
+xlab = "Asia Phones (thousands)",
+ylab = "South America Phones (thousands)",
+pch = 19,
+col = "darkgreen")
+# Load built-in cars dataset
+data(cars)
+# View structure and summary of cars dataset
+str(cars)
+summary(cars)
+# View structure and summary of cars dataset
+str(cars)
+# Extract speed and distance columns
+speed <- cars$speed
+dist <- cars$dist
+mean_speed <- mean(speed)
+median_speed <- median(speed)
+mean_dist <- mean(dist)
+median_dist <- median(dist)
+get_mode <- function(x) {
+ux <- unique(x)
+ux[which.max(tabulate(match(x, ux)))]
+}
+mode_speed <- get_mode(speed)
+mode_dist <- get_mode(dist)
+# Print calculated values
+print(paste("Speed - Mean:", mean_speed, ", Median:", median_speed, ", Mode:", mode_speed))
+print(paste("Distance - Mean:", mean_dist, ", Median:", median_dist, ", Mode:", mode_dist))
+# Calculate mean, median, and mode for speed and distance
+mean_speed <- mean(speed)
+median_speed <- median(speed)
+get_mode <- function(x) {
+ux <- unique(x)
+ux[which.max(tabulate(match(x, ux)))]
+}
+mode_speed <- get_mode(speed)
+get_mode(x)
+mode_speed <- get_mode(speed)
+mode_dist <- get_mode(dist)
+# Print calculated values
+print(paste("Speed - Mean:", mean_speed, ", Median:", median_speed, ", Mode:", mode_speed))
+print(paste("Distance - Mean:", mean_dist, ", Median:", median_dist, ", Mode:", mode_dist))
+# Calculate range and range difference for speed
+range_speed <- range(speed)
+diff_range_speed <- diff(range_speed)
+# Calculate range and range difference for distance
+range_dist <- range(dist)
+diff_range_dist <- diff(range_dist)
+# Print ranges
+print(paste("Speed Range:", paste(range_speed, collapse = " to ")))
+print(paste("Speed Range Difference:", diff_range_speed))
+print(paste("Distance Range:", paste(range_dist, collapse = " to ")))
+print(paste("Distance Range Difference:", diff_range_dist))
+mean(cars)
+# Extract columns
+speed <- cars$speed
+dist <- cars$dist
+# Function to calculate mode
+get_mode <- function(x) {
+ux <- unique(x)
+ux[which.max(tabulate(match(x, ux)))]
+}
+# --- MODE ---
+mode_speed <- get_mode(speed)
+mode_dist <- get_mode(dist)
+cat("Mode:\n")
+cat("Speed Mode:", mode_speed, "\n")
+cat("Distance Mode:", mode_dist, "\n\n")
+# --- MEAN ---
+mean_speed <- mean(speed)
+mean_dist <- mean(dist)
+cat("Mean:\n")
+cat("Speed Mean:", mean_speed, "\n")
+cat("Distance Mean:", mean_dist, "\n\n")
+# --- MEDIAN ---
+median_speed <- median(speed)
+median_dist <- median(dist)
+cat("Median:\n")
+cat("Speed Median:", median_speed, "\n")
+cat("Distance Median:", median_dist, "\n\n")
+# --- RANGE ---
+range_speed <- range(speed)
+range_dist <- range(dist)
+cat("Range:\n")
+cat("Speed Range: from", range_speed[1], "to", range_speed[2], "\n")
+cat("Distance Range: from", range_dist[1], "to", range_dist[2], "\n")
+speed <- cars$speed
+dist <- cars$dist
+get_mode <- function(x) {
+ux <- unique(x)
+ux[which.max(tabulate(match(x, ux)))]
+}
+cat("Mode:\n")
+cat("Speed:", get_mode(speed), "\n")
+cat("Distance:", get_mode(dist), "\n\n")
+cat("Mean:\n")
+cat("Speed:", mean(speed), "\n")
+cat("Distance:", mean(dist), "\n\n")
+cat("Median:\n")
+cat("Speed:", median(speed), "\n")
+cat("Distance:", median(dist), "\n\n")
+cat("Range:\n")
+cat("Speed:", paste(range(speed), collapse = " to "), "\n")
+cat("Distance:", paste(range(dist), collapse = " to "), "\n")
+# Load dataset
+data(cars)
+# Extract columns
+speed <- cars$speed
+dist <- cars$dist
+# Function to calculate mode
+get_mode <- function(x) {
+ux <- unique(x)
+ux[which.max(tabulate(match(x, ux)))]
+}
+# --- MODE ---
+mode_speed <- get_mode(speed)
+mode_dist <- get_mode(dist)
+cat("Mode:\n")
+cat("Speed Mode:", mode_speed, "\n")
+cat("Distance Mode:", mode_dist, "\n\n")
+# --- MEAN ---
+mean_speed <- mean(speed)
+mean_dist <- mean(dist)
+cat("Mean:\n")
+cat("Speed Mean:", mean_speed, "\n")
+cat("Distance Mean:", mean_dist, "\n\n")
+# --- MEDIAN ---
+median_speed <- median(speed)
+median_dist <- median(dist)
+cat("Median:\n")
+cat("Speed Median:", median_speed, "\n")
+cat("Distance Median:", median_dist, "\n\n")
+# --- RANGE ---
+range_speed <- range(speed)
+range_dist <- range(dist)
+cat("Range:\n")
+cat("Speed Range: from", range_speed[1], "to", range_speed[2], "\n")
+cat("Distance Range: from", range_dist[1], "to", range_dist[2], "\n")
+median(cars)
+# Load dataset
+data(cars)
+# Extract columns
+speed <- cars$speed
+dist <- cars$dist
+# Function to calculate mode
+get_mode <- function(x) {
+ux <- unique(x)
+ux[which.max(tabulate(match(x, ux)))]
+}
+# --- MODE ---
+mode_speed <- get_mode(speed)
+mode_dist <- get_mode(dist)
+cat("Mode:\n")
+cat("Speed Mode:", mode_speed, "\n")
+cat("Distance Mode:", mode_dist, "\n\n")
+# --- MEAN ---
+mean_speed <- mean(speed)
+mean_dist <- mean(dist)
+cat("Mean:\n")
+cat("Speed Mean:", mean_speed, "\n")
+cat("Distance Mean:", mean_dist, "\n\n")
+# --- MEDIAN ---
+median_speed <- median(speed)
+median_dist <- median(dist)
+cat("Median:\n")
+cat("Speed Median:", median_speed, "\n")
+cat("Distance Median:", median_dist, "\n\n")
+# --- RANGE ---
+range_speed <- range(speed)
+range_dist <- range(dist)
+cat("Range:\n")
+cat("Speed Range: from", range_speed[1], "to", range_speed[2], "\n")
+cat("Distance Range: from", range_dist[1], "to", range_dist[2], "\n")
+# Boxplot of speed and distance
+boxplot(speed, dist,
+names = c("Speed (mph)", "Stopping Distance (ft)"),
+main = "Boxplot of Speed and Stopping Distance",
+col = c("lightblue", "lightgreen"),
+ylab = "Values")
+# Scatter plot: Speed vs Stopping Distance
+plot(speed, dist,
+main = "Scatter Plot of Speed vs Stopping Distance",
+xlab = "Speed (mph)",
+ylab = "Stopping Distance (ft)",
+pch = 19,
+col = "blue")
+library(ggplot2)
+# Bounce Rate vs Conversion Rate
+ggplot(wad, aes(x = BounceRate, y = ConversionRate)) +
+geom_point(color = "steelblue") +
+labs(title = "Bounce Rate vs Conversion Rate")
+# Conversion Rate vs Revenue
+ggplot(wad, aes(x = Conversion.Rate..., y = Revenue)) +
+geom_point(color = "darkgreen") +
+labs(title = "Conversion Rate vs Revenue")
+# Transactions vs Revenue
+ggplot(wad, aes(x = Transactions, y = Revenue)) +
+geom_point(color = "purple") +
+labs(title = "Transactions vs Revenue")
+library(ggplot2)
+# Bounce Rate vs Conversion Rate
+ggplot(wad, aes(x = BounceRate, y = ConversionRate)) +
+geom_point(color = "steelblue") +
+labs(title = "Bounce Rate vs Conversion Rate")
+# Conversion Rate vs Revenue
+ggplot(wad, aes(x = Conversion.Rate...., y = Revenue)) +
+geom_point(color = "darkgreen") +
+labs(title = "Conversion Rate vs Revenue")
+# Transactions vs Revenue
+ggplot(wad, aes(x = Transactions, y = Revenue)) +
+geom_point(color = "purple") +
+labs(title = "Transactions vs Revenue")
+library(ggplot2)
+# Bounce Rate vs Conversion Rate
+ggplot(wad, aes(x = BounceRate, y = Conversion.Rate....)) +
+geom_point(color = "steelblue") +
+labs(title = "Bounce Rate vs Conversion Rate")
+# Conversion Rate vs Revenue
+ggplot(wad, aes(x = Conversion.Rate...., y = Revenue)) +
+geom_point(color = "darkgreen") +
+labs(title = "Conversion Rate vs Revenue")
+# Transactions vs Revenue
+ggplot(wad, aes(x = Transactions, y = Revenue)) +
+geom_point(color = "purple") +
+labs(title = "Transactions vs Revenue")
+library(ggplot2)
+# Bounce Rate vs Conversion Rate
+ggplot(wad, aes(x = BounceRate, y = ConversionRate)) +
+geom_point(color = "steelblue") +
+labs(title = "Bounce Rate vs Conversion Rate")
+# Conversion Rate vs Revenue
+ggplot(wad, aes(x = ConversionRate, y = Revenue)) +
+geom_point(color = "darkgreen") +
+labs(title = "Conversion Rate vs Revenue")
+# Transactions vs Revenue
+ggplot(wad, aes(x = Transactions, y = Revenue)) +
+geom_point(color = "purple") +
+labs(title = "Transactions vs Revenue")
+install.packages("readr","dplyr","ggplot2","tidyr","stringr")
+library(dplyr)
+library(readr)
+library(ggplot2)
+library(tidyr)
+library(stringr)
+setwd("C:/Users/Admin/OneDrive/COMP 1810/CW")
+getwd()
+wad <- read.csv("Web Analytic_Dataset.csv")
+View(wad)
+# Read file CSV
+wad <- read.csv("Web Analytic_Dataset.csv")
+# Define cleaning function to remove commas & percentages signs, then convert to numeric
+clean_numeric <- function(x)
+{
+as.numeric(gsub(",","",gsub("%","",as.character(x))))
+}
+cols_to_clean <- c("Users","New Users","Sessions","Bounce.Rate","Pageviews"    ,"Conversion.Rate", "Transactions","Revenue","Quantity.Sold")
+wad["Revenue"] <- lapply(wad["Revenue"], clean_numeric)
+library(dplyr)
+traffic_summary <- wad %>%
+group_by(Year,Source...Medium) %>%
+summarise(Revenue = sum(Revenue, na.rm = TRUE)) %>%
+arrange(Year, desc(Revenue))
+# View the top 3 of the Year :D
+top3 <- traffic_summary %>%
+group_by(Year) %>%
+slice_max(Revenue, n=3)
+print(top3)
+library(ggplot2)
+ggplot(top3, aes(x=factor(Year), y=Revenue, fill= Source...Medium)) +
+geom_bar(stat = "identity", position = "dodge") +
+labs(title = "Top 3 Traffic Sources by Revenue per Year",
+x = "Year", y = "Total Revenue") +
+theme_minimal()
+# Load libraries "dplyr" & "ggplot2"
+library("dplyr")
+library("ggplot2")
+colnames(wad)
+# Load the dataset again
+setwd("C:/Users/Admin/OneDrive/COMP 1810/CW") # My working dr
+wad <- read.csv("Web Analytic_Dataset.csv")
+# Clean conversion rate (remove % sign and convert to numeric)
+# Safely clean Conversion Rate column
+# Clean the Conversion.Rate.... column and save it into a new cleaned column
+wad$ConversionRate <- as.numeric(gsub("%", "", as.character(wad$Conversion.Rate....)))
+# Rename columns -> easier to handling
+wad$Month <- wad$Month.of.the.year
+wad$Device <- wad$Source...Medium # I used Source ... Medium as a Proxy for Device
+head(wad$Conversion.Rate....)
+# Group my wad data by (Year , Month And Device (proxy)) and calculate average conversion rate
+conversion_summary <- wad %>%
+group_by(Year, Month = Month.of.the.year, Device = Source...Medium) %>%
+summarise(
+Average_Conversion = mean(
+as.numeric(gsub("%", "", as.character(Conversion.Rate....))),
+na.rm = TRUE
+)
+) %>%
+arrange(Year, Month)
+# Preview the summary table
+head(conversion_summary, 100)
+# Filter out missing values before plotting
+ggplot(na.omit(conversion_summary), aes(x = factor(Month), y = Average_Conversion, fill = Device)) +
+geom_bar(stat = "identity", position = "dodge") +
+facet_wrap(~ Year) +
+labs(title = "Average Conversion Rate by Device (Proxy)",
+x = "Month",
+y = "Conversion Rate (%)") +
+theme_minimal()
+head(conversion_summary, 20)
+# Load dataset
+setwd("C:/Users/Admin/OneDrive/COMP 1810/CW")
+wad <- read.csv("Web Analytic_Dataset.csv")
+# Clean numeric columns
+wad$BounceRate <- as.numeric(gsub("%", "", as.character(wad$`Bounce.Rate`)))
+wad$ConversionRate <- as.numeric(wad$Conversion.Rate....)
+wad$Transactions <- as.numeric(gsub(",", "", as.character(wad$Transactions)))
+wad$Revenue <- as.numeric(gsub(",", "", as.character(wad$Revenue)))
+# Check structure
+str(wad)
+colnames(wad)
+# Check a few rows of the raw column
+head(wad$Conversion.Rate...., 10)
+# Test gsub alone
+head(gsub("%", "", as.character(wad$Conversion.Rate....)), 10)
+colnames(wad)
+head(wad$Conversion.Rate....)
+str(wad$Conversion.Rate....)
+library(ggplot2)
+# Bounce Rate vs Conversion Rate
+ggplot(wad, aes(x = BounceRate, y = ConversionRate)) +
+geom_point(color = "steelblue") +
+labs(title = "Bounce Rate vs Conversion Rate")
+# Conversion Rate vs Revenue
+ggplot(wad, aes(x = ConversionRate, y = Revenue)) +
+geom_point(color = "darkgreen") +
+labs(title = "Conversion Rate vs Revenue")
+# Transactions vs Revenue
+ggplot(wad, aes(x = Transactions, y = Revenue)) +
+geom_point(color = "purple") +
+labs(title = "Transactions vs Revenue")
+# Create new dataframe with 4 variables
+cor_df <- wad[, c("BounceRate", "ConversionRate", "Transactions", "Revenue")]
+# Remove NAs
+cor_df <- na.omit(cor_df)
+# Correlation matrix
+cor_matrix <- cor(cor_df)
+# View matrix
+print(cor_matrix)
+library(ggplot2)
+# Bounce Rate vs Conversion Rate
+ggplot(wad, aes(x = BounceRate, y = Conversion.Rate....)) +
+geom_point(color = "steelblue") +
+labs(title = "Bounce Rate vs Conversion Rate")
+# Conversion Rate vs Revenue
+ggplot(wad, aes(x = Conversion.Rate...., y = Revenue)) +
+geom_point(color = "darkgreen") +
+labs(title = "Conversion Rate vs Revenue")
+# Transactions vs Revenue
+ggplot(wad, aes(x = Transactions, y = Revenue)) +
+geom_point(color = "purple") +
+labs(title = "Transactions vs Revenue")
+# Create new dataframe with 4 variables
+cor_df <- wad[, c("BounceRate", "Conversion.Rate....", "Transactions", "Revenue")]
+# Remove NAs
+cor_df <- na.omit(cor_df)
+# Correlation matrix
+cor_matrix <- cor(cor_df)
+# Create new dataframe with 4 variables
+cor_df <- wad[, c("Bounce.Rate", "Conversion.Rate....", "Transactions", "Revenue")]
+# Remove NAs
+cor_df <- na.omit(cor_df)
+# Correlation matrix
+cor_matrix <- cor(cor_df)
+# Create new dataframe with 4 variables
+cor_df <- wad[, c("BounceRate", "ConversionRate", "Transactions", "Revenue")]
+# Remove NAs
+cor_df <- na.omit(cor_df)
+# Correlation matrix
+cor_matrix <- cor(cor_df)
+# View matrix
+print(cor_matrix)
+library(ggplot2)
+# Bounce Rate vs Conversion Rate
+ggplot(wad, aes(x = Bounce.Rate, y = Conversion.Rate....)) +
+geom_point(color = "steelblue") +
+labs(title = "Bounce Rate vs Conversion Rate")
+# Conversion Rate vs Revenue
+ggplot(wad, aes(x = Conversion.Rate...., y = Revenue)) +
+geom_point(color = "darkgreen") +
+labs(title = "Conversion Rate vs Revenue")
+# Transactions vs Revenue
+ggplot(wad, aes(x = Transactions, y = Revenue)) +
+geom_point(color = "purple") +
+labs(title = "Transactions vs Revenue")
+# Create new dataframe with 4 variables
+cor_df <- wad[, c("Bounce.Rate", "Conversion.Rate....", "Transactions", "Revenue")]
+# Remove NAs
+cor_df <- na.omit(cor_df)
+# Correlation matrix
+cor_matrix <- cor(cor_df)
+# Create new dataframe with 4 variables
+cor_wad <- wad[, c("Bounce.Rate", "Conversion.Rate....", "Transactions", "Revenue")]
+# Remove NAs
+cor_wad <- na.omit(cor_wad)
+# Correlation matrix
+cor_matrix <- cor(cor_wad)
+# Create new dataframe with 4 variables
+cor_wad <- wad[, c("Bounce.Rate", "Conversion.Rate....", "Transactions", "Revenue")]
+# Remove NAs
+cor_wad <- na.omit(cor_wad)
+# Correlation matrix
+cor_wadmatrix <- cor(cor_wad)
+# Create new dataframe with 4 variables
+cor_wad <- wad[, c("Bounce.Rate", "Conversion.Rate....", "Transactions", "Revenue")]
+# Remove NAs
+cor_df <- na.omit(cor_df)
+# Correlation matrix
+cor_matrix <- cor(cor_df)
+# Create new dataframe with 4 variables
+cor_df <- wad[, c("Bounce.Rate", "Conversion.Rate....", "Transactions", "Revenue")]
+# Remove NAs
+cor_df <- na.omit(cor_df)
+# Correlation matrix
+cor_matrix <- cor(cor_df)
+install.packages("readr","dplyr","ggplot2","tidyr","stringr")
+# Create new data frame with numeric conversion for each column
+cor_df <- data.frame(
+BounceRate = as.numeric(wad$Bounce.Rate),
+ConversionRate = as.numeric(wad$Conversion.Rate....),
+Transactions = as.numeric(wad$Transactions),
+Revenue = as.numeric(wad$Revenue)
+)
+# Remove any rows with missing values
+cor_df <- na.omit(cor_df)
+# Create new dataframe with 4 variables
+cor_df <- wad[, c("BounceRate", "ConversionRate", "Transactions", "Revenue")]
+# Remove NAs
+cor_df <- na.omit(cor_df)
+# Correlation matrix
+cor_matrix <- cor(cor_df)
+# View matrix
+print(cor_matrix)
+setwd("C:/Users/Admin/OneDrive/COMP 1810/CW")
+getwd()
+# Set working dr
+setwd("C:/Users/Admin/OneDrive/COMP 1810/CW")
+getwd()
+# Load my "diabetes.csv" file
+diabetes <- read.csv("diabetes.csv")
+View(diabetes)
+# Set working dr
+setwd("C:/Users/Admin/OneDrive/COMP 1810/CW")
+getwd()
+# Load my "diabetes.csv" file
+diabetes <- read.csv("diabetes.csv")
+# View structure of "diabetes.csv"
+str(diabetes)
+summary(diabetes)
+# Descriptive Statistics
+library(dplyr)
+# Descriptive Statistics
+install.packages("dplyr")
+library(dplyr)
+# Descriptive Statistics
+install.packages("dplyr")
+library(dplyr)
+descriptive_stats_diabetes <- diabetes %>%
+summarise_all(list(
+mean = ~mean(., na.rm = TRUE),
+median = ~median(., na.rm = TRUE),
+sd = ~sd(., na.rm = TRUE),
+var = ~var(., na.rm = TRUE)
+))
+print(descriptive_stats_diabetes)
+View("Pima India diabetes info.txt")
+PIDI <-read.csv("Pima India diabetes info.txt")
+View(PIDI)

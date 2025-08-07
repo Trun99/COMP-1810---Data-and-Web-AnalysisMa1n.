@@ -1,0 +1,207 @@
+---
+title: "COMP 1810 Task 2"
+output: html_document
+date: "2025-07-02"
+---
+
+```{r}
+
+```
+
+# Task 2:
+
+#### d] Load the file diabetesd.csv into the analytical system (R); produce a descriptive analysis of each column showing the following statistical values: mean, median, sd, variance. 
+
+```{r}
+install.packages("ggplot2")
+install.packages("rlang")
+```
+
+```{r}
+library(ggplot2)
+library(rlang)
+```
+
+```{r}
+setwd("C:/Users/ngtht/OneDrive/Desktop/Web and Data Analytics/CW/Data")
+getwd()
+```
+
+```{r}
+
+# Load my "diabetes.csv" file
+diabetes <- read.csv("../Data/diabetes.csv")
+
+# View structure of "diabetes.csv"
+str(diabetes)
+summary(diabetes)
+head(diabetes)
+```
+
+```{r}
+#Determine if any cleaning is needed
+colSums(is.na(diabetes))
+# If missing values exist and need to be removed, uncomment the next line:
+# diabetes <- na.omit(diabetes)
+```
+
+```{r}
+# Define a function to calculate descriptive statistics for a numeric vector
+descriptive_stats <- function(x) {
+  c(
+    mean = mean(x, na.rm = TRUE),    
+    median = median(x, na.rm = TRUE), 
+    sd = sd(x, na.rm = TRUE),      
+    var = var(x, na.rm = TRUE)        
+  )
+}
+
+numeric_columns <- sapply(diabetes_cleaned, is.numeric)
+numeric_columns <- names(diabetes_cleaned)[numeric_columns]
+
+# Apply the function to each numeric column in the dataset
+summary_table <- sapply(diabetes_cleaned[numeric_columns], descriptive_stats)
+
+# Transpose the result for easier reading (columns become rows)
+summary_table <- t(summary_table)
+
+# Print the resulting summary statistics table
+print(summary_table)
+```
+
+-   **Comments:** This R script defines a function called `descriptive_stats` that calculates key descriptive statistics—mean, median, standard deviation, and variance—while excluding missing values (`na.rm = TRUE`). It then applies this function to each numeric column of the dataset using `sapply()`, which creates a summary matrix. To improve readability, the matrix is transposed so that each row corresponds to a variable and each column to a statistical measure. Finally, the table is printed, providing a clear statistical overview of all numeric features in the dataset
+
+```{r}
+#  (Optional): Export the result to a CSV file
+write.csv(summary_table, "diabetes_summary_stats.csv", row.names = TRUE)
+```
+
+```{r}
+write.csv(summary_table, "../Data/summary_table.csv", row.names = TRUE)
+
+
+```
+
+```{r}
+check <- read.csv("C:/Users/ngtht/OneDrive/Desktop/Web and Data Analytics/CW/Data/diabetes_summary_stats.csv", row.names = 1)
+head(check)
+
+```
+
+```{r}
+all.equal(diabetes_summary_stats, check)
+
+```
+
+```{r}
+
+# Loop through each numeric column and create a histogram
+numeric_columns <- names(diabetes)[sapply(diabetes, is.numeric)]
+
+for (col in numeric_columns) {
+  p <- ggplot(diabetes, aes(x = !!sym(col))) +
+    geom_histogram(fill = "skyblue", color = "black", bins = 30) +
+    labs(title = paste("Histogram of", col, "before cleaning"),
+         x = col,
+         y = "Frequency") +
+    theme_minimal()
+
+  print(p)
+}
+  
+percents <- table(diabetes$Outcome)
+
+
+percent_labels <- round(percents / sum(percents) * 100, 1)
+labels <- paste(c("Negative", "Positive"), "-", percent_labels, "%")
+
+
+pie(percents,
+    labels = labels,
+    main = "Diabetes Outcome Proportions",
+    col = c("skyblue", "red"))
+
+
+```
+
+-   **Comments:** This loop automatically generates histograms for every numeric column in the `diabetes` dataset before any data cleaning is applied. The code uses `ggplot2` to build each histogram, with aesthetic mapping handled by `!!sym(col)` to dynamically reference the column inside the loop. Each histogram is styled with light blue bars and black borders, and the chart title is set to "Histogram of [Column Name] before cleaning". This visual inspection step helps identify potential issues such as skewed distributions, outliers, or invalid zero values before proceeding to data cleaning.
+
+### e] Using the result in (d), identify any error in each of the columns by writing out the column names and errors identified. Provide a detailed explanation of how you would correct the identified errors.
+
+```{r}
+numerical_cols <- names(diabetes)[sapply(diabetes, is.numeric)]
+categorical_cols <- names(diabetes)[sapply(diabetes, is.character) | sapply(diabetes, is.factor)]
+# Print numerical list 
+print("Numerical Columns:")
+print(numerical_cols)
+# Print categorical list
+print("Categorical Columns:")
+print(categorical_cols)
+```
+
+```{r}
+# Define columns to clean
+cols_to_clean <- c("Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI")
+
+# Count invalid 0s before replacing
+zero_counts <- sapply(diabetes[cols_to_clean], function(x) sum(x == 0))
+
+# Replace 0s with NA
+diabetes_cleaned <- diabetes
+diabetes_cleaned[cols_to_clean] <- lapply(diabetes_cleaned[cols_to_clean], function(x) {
+  x[x == 0] <- NA
+  return(x)
+})
+
+# Count NAs after replacement
+na_counts <- sapply(diabetes_cleaned[cols_to_clean], function(x) sum(is.na(x)))
+
+# Create a summary table
+error_summary <- data.frame(
+  Feature = cols_to_clean,
+  Invalid_Zero_Values = as.integer(zero_counts),
+  NA_After_Replacement = as.integer(na_counts)
+)
+
+# Print the table
+print("📊 Summary of Invalid Zero Values Replaced with NA:")
+print(error_summary, row.names = FALSE)
+
+```
+
+```{r}
+# Then Replace NA = Median for each columns
+diabetes_cleaned[cols_to_clean] <- lapply(diabetes_cleaned[cols_to_clean], function(x) {
+  x[is.na(x)] <- median(x, na.rm = TRUE)
+  return(x)
+})
+```
+
+**e2] Descriptive statics : "Histogram...After cleaning".**
+
+```{r}
+library(ggplot2)
+library(rlang)
+
+# Define numericnumerical
+numeric_columns <- names(diabetes_cleaned)[sapply(diabetes_cleaned, is.numeric)]
+
+# Draw histogram 
+for (col in numeric_columns) {
+  p <- ggplot(diabetes_cleaned, aes(x = !!sym(col))) +
+    geom_histogram(fill = "lightgreen", color = "black", bins = 30) +
+    labs(title = paste("Histogram of", col, "after cleaning"),
+         x = col,
+         y = "Frequency") +
+    theme_minimal()
+  print(p)
+}
+
+# Draw Pie [no ]
+percents <- table(diabetes_cleaned$Outcome)
+pie(percents,
+    labels = c("Negative", "Positive"),
+    main = "Diabetes Outcome Proportions",
+    col = c("pink", "green"))
+
+```

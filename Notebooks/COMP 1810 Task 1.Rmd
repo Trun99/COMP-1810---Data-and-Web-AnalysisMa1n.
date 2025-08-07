@@ -1,0 +1,398 @@
+---
+title: "COMP 1810 Data CW>"
+output: html_document
+date: "2025-07-01"
+---
+
+# Task 1:
+
+### a] Produce a comparative analysis of the sources of traffic to the website, what are the top three, and the revenue each year, show this in a table and chart.  
+
+```{r}
+install.packages("readr","dplyr","ggplot2","tidyr","stringr","tidyverse",,"Hmisc","ggcorrplot")
+install.packages("ggcorrplot")
+install.packages("GGally")
+install.packages("patchwork")
+install.packages("DT")
+install.packages("lubridate")
+install.packages("reshape2")
+install.packages("gt")
+```
+
+```{r}
+library(dplyr)
+library(readr)
+library(ggplot2)
+library(tidyr)
+library(stringr)
+library(Hmisc)
+library(ggcorrplot)
+library(GGally)
+library(rlang)
+library(patchwork)
+library(DT)
+library(lubridate)
+library(reshape2)
+library(gt)
+```
+
+```{r}
+setwd("C:/Users/Admin/Documents/Data And Web Analysis COMP1810 CW")
+getwd() 
+```
+
+-   **Comments:** Installs essential R packages for data import, manipulation, and visualization. These packages support efficient data wrangling and plotting. Then, load the installed packages into the session. `dplyr` and `tidyr` are used for data transformation, `readr` for reading CSV files, `ggplot2` for data visualization, and `stringr` for handling. `setwd(“C:/Users/Admin/OneDrive/COMP 1810/CW")` Sets the working directory to the location where the dataset stored. The `getwd()` function confirms the current working path.
+
+#### 1. Produce a comparative analysis of the`sources of traffic` to the website
+
+```{r}
+wad <- read.csv("../Data/Web Analytic_Dataset.csv")
+head(wad)
+output_dir <- file.path(getwd(),"../Output")
+```
+
+```{r}
+
+
+# Read file CSV
+wad <- read.csv("../Data/Web Analytic_Dataset.csv")
+
+# Define cleaning function to remove commas & percentages signs, then convert to numeric
+clean_numeric <- function(x)
+{
+  as.numeric(gsub(",","",gsub("%","",as.character(x))))
+} 
+cols_to_clean <- c("Users","New Users","Sessions","Bounce.Rate","Pageviews"    ,"Conversion.Rate", "Transactions","Revenue","Quantity.Sold")
+wad["Revenue"] <- lapply(wad["Revenue"], clean_numeric) 
+
+```
+
+#### 2. What are the top three and the revenue each year show this in a table and chart.
+
+```{r}
+library(dplyr)
+
+traffic_summary <- wad %>%
+  group_by(Year,Source...Medium) %>%
+  summarise(Revenue = sum(Revenue, na.rm = TRUE), .groups = "drop") %>%
+  arrange(Year, desc(Revenue))
+
+# View the top 3 of the Year :D
+top3 <- traffic_summary %>%
+  group_by(Year) %>%
+  slice_max(Revenue, n=3)
+
+print(top3)
+```
+
+```{r}
+library(ggplot2)
+
+chart12 <- ggplot(top3, aes(x = factor(Year), y = Revenue, fill = `Source...Medium`)) +
+  geom_bar(stat = "identity", position = position_dodge(width = 0.9)) +
+  geom_text(aes(label = round(Revenue, 1)), 
+            position = position_dodge(width = 0.9), 
+            vjust = -0.3, size = 3) +
+  labs(title = "Top 3 Traffic Sources by Revenue per Year",
+       x = "Year", y = "Total Revenue") +
+  scale_fill_manual(values = c("A" = "green", "B" = "orange", "S" = "blue")) +
+  theme_minimal()
+
+
+ggsave(file.path(output_dir, "Top3_Traffic_Sources_Revenue.png"),
+       plot = chart12,
+       width = 8, height = 5, dpi = 300)
+print(chart12)
+```
+
+#### b] Produce a comparative analysis of the devices used by customers or visitors to access the site and the conversion for each device for each year and month, show this in a table and chart.
+
+```{r}
+colnames(wad)
+
+# Load the dataset again
+ # My working dr
+wad <- read.csv("../Data/Web Analytic_Dataset.csv")
+
+# Clean conversion rate (remove % sign and convert to numeric)
+# Safely clean Conversion Rate column
+# Clean the Conversion.Rate.... column and save it into a new cleaned column
+wad$ConversionRate <- as.numeric(gsub("%", "", as.character(wad$Conversion.Rate....)))
+
+
+# Rename columns -> easier to handling
+wad$Month <- wad$Month.of.the.year
+wad$Device <- wad$Source...Medium # I used Source ... Medium as a Proxy for Device
+
+head(wad$Conversion.Rate....)
+
+```
+
+-   **Bar Chart + Table : Analysis (Devices) Follow Users/New Users.**
+
+```{r}
+library(dplyr)
+library(ggplot2)
+library(DT)
+
+# Rename "Source...Medium" to "Device" for clarity
+device_summary <- wad %>%
+  mutate(
+    Device = Source...Medium,
+    Users = as.numeric(gsub("[^0-9.]", "", Users)),
+    New_Users = as.numeric(gsub("[^0-9.]", "", New.Users))
+  ) %>%
+  filter(!is.na(Device)) %>%
+  group_by(Device) %>%
+  summarise(
+    Total_Users = sum(Users, na.rm = TRUE),
+    Total_New_Users = sum(New_Users, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(Total_Users))
+
+datatable(
+  device_summary,
+  caption = "Table: Device Usage Summary (Total Users and New Users)",
+  options = list(pageLength = 10)
+)
+```
+
+```{r}
+library(ggplot2)
+
+chart13 <-  ggplot(device_summary, aes(x = reorder(Device, -Total_Users), y = Total_Users)) +
+  geom_bar(stat = "identity", fill = "skyblue") +
+  labs(title = "Device Usage by Users", x = "Devices", y = "Users") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+ggsave(file.path(output_dir, "Device_Usage_by_Users.png"),
+       plot = chart13,
+       width = 8, height = 5, dpi = 300)
+print(chart13)
+
+```
+
+```{r}
+chart14 <- ggplot(device_summary, aes(x = reorder(Device, -Total_New_Users), y = Total_New_Users)) +
+  geom_bar(stat = "identity", fill = "lightgreen") +
+  labs(title = "Device Usage by New Users", x = "Devices", y = "New Users") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+ggsave(file.path(output_dir, "Device_Usage_by_Users.png"),
+       plot = chart14,
+       width = 8, height = 5, dpi = 300)
+print(chart14)
+```
+
+```{r}
+library(DT)
+
+datatable(
+  device_summary,
+  caption = "Board: Total Users and New Users by Devices",
+  options = list(pageLength = 10)
+)
+```
+
+```{r}
+conversion_summary <- wad %>%
+  group_by(Year, Month = Month.of.the.year, Device = Source...Medium) %>%
+  summarise(
+    Average_Conversion = mean(
+      as.numeric(
+        gsub("[^0-9.]", "", as.character(Conversion.Rate....))
+      ),
+      na.rm = TRUE
+    ),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    YearMonth = paste0(Year, "-", sprintf("%02d", Month))
+  ) %>%
+  arrange(Year, Month)
+head(conversion_summary, 100)
+```
+
+```{r}
+chart15 <- ggplot(na.omit(conversion_summary), 
+       aes(x = YearMonth, 
+           y = Average_Conversion, 
+           color = Device, 
+           group = Device)) +
+  geom_line(size = 1) +
+  geom_point(size = 2) +  # optional, adds points for clarity
+  labs(
+    title = "Average Conversion Rate by Device (Proxy)",
+    x = "Year-Month",
+    y = "Conversion Rate (%)"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+ggsave(file.path(output_dir, "Average_CvRate_byDevice.png"),
+       plot = chart15,
+       width = 8, height = 5, dpi = 300)
+print(chart15)
+
+```
+
+# Add one more Line Chart
+
+```{r}
+head(conversion_summary, 20)
+```
+
+#### c] Produce an analysis to show the relationship between Bounce rate, Conversion, Transaction, and Revenue. Comments on your findings in terms of how each of the three relates to each others.
+
+```{r}
+
+# Helper function to clean and convert to numeric
+clean_numeric <- function(x) {
+  as.numeric(gsub("[^0-9\\.]", "", as.character(x)))
+}
+
+# Clean numeric columns
+wad$BounceRate <- clean_numeric(wad$`Bounce.Rate`)
+wad$ConversionRate <- clean_numeric(wad$Conversion.Rate....)
+wad$Transactions <- clean_numeric(wad$Transactions)
+wad$Revenue <- clean_numeric(wad$Revenue)
+
+# Correlation matrix between BounceRate, ConversionRate, Transactions, Revenue
+cor_matrix <- cor(wad[, c("BounceRate", "ConversionRate", "Transactions", "Revenue")], use = "complete.obs")
+print(cor_matrix)
+
+
+```
+
+```{r}
+colnames(wad)
+```
+
+```{r}
+# Check a few rows of the raw column
+head(wad$Conversion.Rate...., 10)
+
+# Test gsub alone
+head(gsub("%", "", as.character(wad$Conversion.Rate....)), 10)
+
+```
+
+```{r}
+
+head(wad$Conversion.Rate....)
+str(wad$Conversion.Rate....)
+
+```
+
+```{r}
+#Load "wad" dataset 
+wad <- read.csv("../Data/Web Analytic_Dataset.csv")
+
+# Clean percentage and currency fields
+wad <- wad %>%
+  mutate(
+    Bounce.Rate = as.numeric(gsub("%", "", Bounce.Rate)),
+    Conversion.Rate.... = as.numeric(gsub("<0.01", "0.01", gsub("%", "", Conversion.Rate....))),
+    Transactions = as.numeric(gsub(",", "", Transactions)),
+    Revenue = as.numeric(gsub(",", "", Revenue))
+  )
+
+```
+
+```{r}
+metrics <- wad %>%
+  select(Bounce.Rate, Conversion.Rate...., Transactions, Revenue) %>%
+  rename(
+    BounceRate = Bounce.Rate,
+    ConversionRate = Conversion.Rate....,
+    Transactions = Transactions,
+    Revenue = Revenue
+  )
+
+```
+
+```{r}
+# Compute correlation matrix
+cor_matrix <- cor(metrics, use = "complete.obs")
+
+# Melt into long format
+cor_melt <- melt(cor_matrix)
+
+chart16 <- ggplot(cor_melt, aes(Var2, Var1, fill = value)) +
+  geom_tile(color = "white") +
+  scale_fill_gradient2(
+    low = "red", mid = "white", high = "blue",
+    midpoint = 0, limit = c(-1, 1), space = "Lab",
+    name = "Pearson\nCorrelation"
+  ) +
+  geom_text(aes(label = round(value, 2)), color = "black", size = 4) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1, size = 12),
+    axis.text.y = element_text(size = 12),
+    panel.grid = element_blank(),
+    plot.title = element_text(hjust = 0.5, size = 16, face = "bold")
+  ) +
+  coord_fixed() +
+  labs(title = "Correlation Heatmap", x = "", y = "")
+
+ggsave(file.path(output_dir, "Correlation_HeatMap.png"),
+       plot = chart16,
+       width = 8, height = 5, dpi = 300)
+print(chart16)
+```
+
+```{r}
+
+# Create all pairs of variables
+pairs <- combn(colnames(metrics), 2, simplify = FALSE)
+
+# Generate each plot separately
+for (i in seq_along(pairs)) {
+  p <- pairs[[i]]
+  
+  plot_obj <- ggplot(metrics, aes(x = !!sym(p[1]), y = !!sym(p[2]))) +
+    geom_point(color = "#1f77b4") +
+    geom_smooth(
+      method = "lm",
+      formula = y ~ x,   # 👈 this removes the message
+      se = FALSE,
+      color = "#ff7f0e",
+      linetype = "solid"
+    ) +
+    labs(title = paste("Scatter Plot:", p[1], "vs", p[2])) +
+    theme_minimal()
+  
+  # Print plot individually
+  print(plot_obj)
+  
+  # Optionally save each plot
+  ggsave(
+    filename = paste0("scatter_", p[1], "_vs_", p[2], ".png"),
+    plot = plot_obj,
+    width = 6, height = 4
+  )
+}
+
+
+```
+
+-   **`Comment`** : Relationship between Bounce rate, Conversion, Transaction, and Revenue.
+
+```{r}
+# Create new dataframe with 4 variables
+cor_df <- wad[, c("BounceRate", "ConversionRate", "Transactions", "Revenue")]
+
+# Remove NAs
+cor_df <- na.omit(cor_df)
+
+# Correlation matrix
+cor_matrix <- cor(cor_df)
+
+# View matrix
+print(cor_matrix)
+
+```
